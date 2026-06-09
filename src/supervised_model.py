@@ -11,13 +11,9 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import config
 
 def train_supervised_model(processed_data_path=config.PROCESSED_DATA_PATH):
-    """
-    Trains a Random Forest Classifier to predict asset failure.
-    Uses class_weight='balanced' to handle any inherent dataset imbalance.
-    Saves the trained model using pickle.
-    """
     if not os.path.exists(processed_data_path):
-        raise FileNotFoundError(f"❌ Processed data nahi mila at {processed_data_path}. Pehle Step 2 run karo!")
+        raise FileNotFoundError
+    print(f" Loading processed data from: {processed_data_path}")
 
 
     df = pd.read_csv(processed_data_path)
@@ -37,8 +33,6 @@ def train_supervised_model(processed_data_path=config.PROCESSED_DATA_PATH):
         X, y, test_size=0.2, random_state=config.RANDOM_STATE, stratify=y
     )
     print(f" Data split completed. Training shape: {X_train.shape}, Testing shape: {X_test.shape}")
-    
-   
     print(" Training Random Forest Classifier (with balanced class weights)...")
     
     rf_model = RandomForestClassifier(

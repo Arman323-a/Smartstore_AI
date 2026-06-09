@@ -14,7 +14,7 @@ def detect_hardware_drift(processed_data_path=config.PROCESSED_DATA_PATH):
     Identifies outliers as label -1.
     """
     if not os.path.exists(processed_data_path):
-        raise FileNotFoundError(f"❌ Processed data nahi mila at {processed_data_path}. Pehle Step 2 run karo!")
+        raise FileNotFoundError({processed_data_path})
 
    
     df_processed = pd.read_csv(processed_data_path)
