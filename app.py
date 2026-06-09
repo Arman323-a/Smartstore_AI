@@ -59,20 +59,6 @@ def main():
         col3.metric('Avg Workload (%)', summary['Avg Workload (%)'])
         col4.metric('Avg Temp (C)', summary['Avg Temp (C)'])
 
-        st.subheader('Failure Distribution')
-        if 'Failure_Label' in df:
-            dist = df.groupby(['Failure_Label']).size().reset_index(name='Count')
-            fig = px.bar(
-                dist,
-                x='Failure_Label',
-                y='Count',
-                labels={'Failure_Label': 'Failure Label'},
-                title='Failure Events Distribution'
-            )
-            st.plotly_chart(fig, use_container_width=True)
-        else:
-            st.write('No `Failure_Label` column found in the data.')
-
         st.subheader('Temperature vs. Workload')
         if {'Average_Operating_Temperature', 'Workload_Pct', 'Error_Log_Count'}.issubset(df.columns):
             fig2 = px.scatter(
